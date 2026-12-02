@@ -9,9 +9,15 @@
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Interactions**: [Alpine.js](https://alpinejs.dev/)
 - **Hosting**: GitHub Pages
+- **DNS / CDN**: Cloudflare
 
 ## Deployment
 GitHub Actionsを使用して、`main` ブランチへのプッシュ時に自動的にデプロイされます。
+
+次の設定はリポジトリではなく Cloudflare 側で管理しています。
+
+- `robots.txt` の AI ボット規則と Content-Signal（`public/robots.txt` の内容は、その後ろに追記されます）
+- トップページの `Link` レスポンスヘッダー（`/sitemap.xml` と `/llms.txt` を案内）
 
 ## Usage and Rights
 このリポジトリは、サイト実装とオリジナル作品コンテンツを含むため、利用条件を分けて明示しています。
