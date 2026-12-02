@@ -25,6 +25,10 @@ import { works, featuredRecommendation } from '../../data/works';
         <img
           src={`/images/thumbnails/${featuredRecommendation.volume2Image}`}
           alt={`${featuredRecommendation.seriesTitle} 第2巻をBOOK☆WALKERで試し読み`}
+          width="1055"
+          height="1500"
+          loading="lazy"
+          decoding="async"
           class="w-full h-auto"
         />
       </a>
@@ -66,6 +70,7 @@ import { works, featuredRecommendation } from '../../data/works';
           <a href={featuredRecommendation.url} target="_blank" rel="noopener noreferrer sponsored"
             class="inline-flex items-center gap-3 text-[10px] font-bold tracking-widest text-brand-gray/60 hover:text-brand-pink-accent">
             <img src={`/images/thumbnails/${featuredRecommendation.image}`} alt=""
+              width="1000" height="1422" loading="lazy" decoding="async"
               class="w-20 md:w-24 lg:w-28 h-auto rounded-lg border border-brand-gray/10" />
             <span class="border-b border-brand-gray/20">第1巻をAmazonで見る</span>
           </a>
@@ -92,6 +97,8 @@ import { works, featuredRecommendation } from '../../data/works';
             <img
               src={`/images/thumbnails/${work.image}`}
               alt={work.title}
+              loading="lazy"
+              decoding="async"
               class={`w-full h-full ${work.modalImageContain ? 'object-contain p-2 bg-brand-beige/40' : 'object-cover'}`}
             />
           </div>
