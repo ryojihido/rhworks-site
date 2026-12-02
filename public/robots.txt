@@ -1,1 +1,5 @@
+# AI training preference (IETF AIPREF usage token)
+User-Agent: __usage_ai-training
+Disallow: /
+
 Sitemap: https://edenthedoors.com/sitemap.xml
