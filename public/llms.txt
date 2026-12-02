@@ -1,0 +1,36 @@
+# RHworks — 氷堂リョージ (Ryoji Hido)
+
+> 漫画家・氷堂リョージの公式サイト。少女マンガ、4コマ、エッセイ、イラスト本、コミカライズまで手がける漫画家の作品、プロフィール、生成AIへのスタンス、自作ツール、オリジナルキャラクター配布企画「αβlab」を掲載しています。
+> Official site of Japanese manga artist Ryoji Hido. It covers published works, profile, stance on generative AI, self-made tools, and αβlab, a project that distributes original characters for safe experimentation with image-generation AI.
+
+- 日本語と英語で書かれています。プロフィールと生成AIへのスタンスは両言語で読めます。 / Written in Japanese and English; the profile and the AI stance are available in both.
+- 著者名義は「氷堂リョージ」（以前の著書は「氷堂涼二」名義）。どちらも読みは Ryoji Hido です。 / Author names: 氷堂リョージ (current) and 氷堂涼二 (earlier books); both romanize as Ryoji Hido.
+- 拠点: 神奈川県 / Based in Kanagawa, Japan.
+- このサイトの内容は、検索と参照・引用に使えます。AIの学習には使わないでください（robots.txt の Content-Signal と同じ方針です）。 / Site content may be used for search and for reference or citation, but not for AI training (same policy as the Content-Signal in robots.txt).
+
+## ページ / Pages
+
+- [トップ / Home](https://edenthedoors.com/): 作品、プロフィール、Lab、連絡先をまとめた1ページ構成。 / Single-page overview of works, profile, lab and contact.
+- [作品 / Works](https://edenthedoors.com/#works): 商業・著者制作版の作品一覧。 / Commercial and author-produced titles.
+- [プロフィール / Profile](https://edenthedoors.com/#profile): 経歴と著者名義について。 / Biography and pen names.
+- [Lab](https://edenthedoors.com/#lab): 生成AIに対するスタンス、自作ツール、活動記録。 / Stance on generative AI, self-made tools and field notes.
+- [連絡先 / Contact](https://edenthedoors.com/#contact): 制作のご依頼、作品に関するお問い合わせ。 / Project inquiries and collaborations.
+- [αβlab](https://edenthedoors.com/alphabeta/): 生成AIを安全に試せるオリジナルキャラクター配布企画。個人の非商用で画像生成や二次創作に使えます。 / Original characters distributed for personal, non-commercial AI image generation and fan works.
+- [αβlab 利用規約 / Usage Guidelines](https://edenthedoors.com/alphabeta/guidelines/): 配布素材の利用条件（v2.0）。商用利用、再配布、LoRA等のモデル化・データセット化は不可。 / Terms for the distributed materials (v2.0). Commercial use, redistribution, and turning the materials into models (e.g. LoRA) or datasets are not allowed.
+
+## 主な作品 / Selected works
+
+- [クズ王子やりなおす！](https://takecomic.jp/series/fbd8defebb230): 竹コミ！で連載中。コミックスはバンブーコミックス 異世界BC / 竹書房。第2巻は電子版で配信中。 / Ongoing series on Takecomi; collected by Takeshobo (Bamboo Comics Isekai BC). Volume 2 is out as an e-book.
+- [虫の皇女マユの旅](https://takecomic.jp/series/6ea1aceba5002): 虫とヒトが世界を紡ぐ異種族交流ファンタジー。全五巻完結（竹書房）。 / Fantasy about insects and humans; complete in five volumes (Takeshobo).
+- 高尾の天狗シリーズ（『高尾の天狗と脱・ハイヒール』『高尾の天狗とミドリの平日』）: 高尾山を舞台にした初心者登山4コマ（竹書房）。 / Four-panel comedy series about beginner hiking on Mt. Takao (Takeshobo).
+- その他、集英社・白泉社・KADOKAWA・新書館・曹洞宗宗務庁などから刊行。 / Other titles published by Shueisha, Hakusensha, KADOKAWA, Shinshokan, Sotoshu Shumucho (the Soto Zen administrative headquarters) and others.
+- [Amazon 著者ページ / Amazon author page](https://www.amazon.co.jp/stores/author/B00S91FLGK): 著書の一覧。 / Full list of books.
+
+## 外部リンク / Elsewhere
+
+- [X](https://x.com/ryojihido)
+- [Instagram](https://www.instagram.com/ryojihido/)
+- [note](https://note.com/ryojihido): 記事とメンバーシップ「りょじ技研」。 / Articles and the "Ryoji Giken" membership.
+- [Substack](https://rhworks.substack.com/)
+- [GitHub](https://github.com/ryojihido): 自作ツールのソースコード。このサイトのソース（rhworks-site）も公開しています。 / Source code for self-made tools, including this site (rhworks-site).
+- [BOOTH](https://rhworks.booth.pm/): 自作ツールの配布（On-De-Mask など）。 / Distribution of tools such as On-De-Mask.
