@@ -7,7 +7,21 @@ const snsLinks = [
   { name: 'Amazon', url: 'https://www.amazon.co.jp/stores/author/B00S91FLGK', icon: '/images/sns/Amazon.svg' },
   { name: 'GitHub', url: 'https://github.com/ryojihido', icon: '/images/sns/Github.svg' },
 ];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: '氷堂リョージ',
+  alternateName: ['氷堂涼二', 'Ryoji Hido', 'ひどうりょうじ'],
+  jobTitle: ['漫画家', 'イラストレーター'],
+  url: new URL('/', Astro.site).href,
+  image: new URL('/images/profile/self-portrait.webp', Astro.site).href,
+  sameAs: snsLinks.map(({ url }) => url),
+};
 ---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
 
 <header class="pt-20 md:pt-28 pb-16 text-center md:text-left">
   <div class="inline-flex items-center gap-2 pb-2 mb-6 text-[10px] font-bold tracking-[0.25em] uppercase text-brand-gray/60 border-b border-brand-pink-accent/50">
