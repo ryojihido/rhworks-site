@@ -10,19 +10,21 @@
 
 ## ページ / Pages
 
-- [トップ / Home](https://edenthedoors.com/): 作品、プロフィール、Lab、連絡先をまとめた1ページ構成。 / Single-page overview of works, profile, lab and contact.
-- [作品 / Works](https://edenthedoors.com/#works): 商業・著者制作版の作品一覧。 / Commercial and author-produced titles.
+- [トップ / Home](https://edenthedoors.com/): 作品、プロフィール、Lab、連絡先の入り口。 / Overview of works, profile, lab and contact.
+- [作品 / Works](https://edenthedoors.com/#works): 作品別・版別の紹介ページへのリンク。 / Links to individual works and editions.
 - [プロフィール / Profile](https://edenthedoors.com/#profile): 経歴と著者名義について。 / Biography and pen names.
 - [Lab](https://edenthedoors.com/#lab): 生成AIに対するスタンス、自作ツール、活動記録。 / Stance on generative AI, self-made tools and field notes.
+- [お仕事のご相談 / Project inquiries](https://edenthedoors.com/work-with-me/) 漫画制作・コミカライズのご依頼と、商業漫画制作におけるAI技術の導入・運用検証のご相談。用途別のメール用テンプレートと作例を掲載。 / Manga commissions, adaptations and practical evaluation of AI in manga production, with email templates and examples.
+- [生成AIの利用方針 / AI policy](https://edenthedoors.com/#ai-policy)
 - [連絡先 / Contact](https://edenthedoors.com/#contact): 制作のご依頼、作品に関するお問い合わせ。 / Project inquiries and collaborations.
 - [αβlab](https://edenthedoors.com/alphabeta/): 生成AIを安全に試せるオリジナルキャラクター配布企画。個人の非商用で画像生成や二次創作に使えます。 / Original characters distributed for personal, non-commercial AI image generation and fan works.
 - [αβlab 利用規約 / Usage Guidelines](https://edenthedoors.com/alphabeta/guidelines/): 配布素材の利用条件（v2.0）。商用利用、再配布、LoRA等のモデル化・データセット化は不可。 / Terms for the distributed materials (v2.0). Commercial use, redistribution, and turning the materials into models (e.g. LoRA) or datasets are not allowed.
 
 ## 主な作品 / Selected works
 
-- [クズ王子やりなおす！](https://takecomic.jp/series/fbd8defebb230): 竹コミ！で連載中。コミックスはバンブーコミックス 異世界BC / 竹書房。第2巻は電子版で配信中。 / Ongoing series on Takecomi; collected by Takeshobo (Bamboo Comics Isekai BC). Volume 2 is out as an e-book.
-- [虫の皇女マユの旅](https://takecomic.jp/series/6ea1aceba5002): 虫とヒトが世界を紡ぐ異種族交流ファンタジー。全五巻完結（竹書房）。 / Fantasy about insects and humans; complete in five volumes (Takeshobo).
-- 高尾の天狗シリーズ（『高尾の天狗と脱・ハイヒール』『高尾の天狗とミドリの平日』）: 高尾山を舞台にした初心者登山4コマ（竹書房）。 / Four-panel comedy series about beginner hiking on Mt. Takao (Takeshobo).
+- [クズ王子やりなおす！](https://edenthedoors.com/works/kuzu-ouji/): 漫画・原作の担当、試し読み、各巻の情報。 / Credits, preview and volumes. [竹コミ！](https://takecomic.jp/series/fbd8defebb230)
+- 虫の皇女マユの旅: [竹書房版 / Publisher edition](https://edenthedoors.com/works/mayu/)・[著者制作版 / Author-produced paperbacks](https://edenthedoors.com/works/mayu-authors-edition/)・[竹コミ！](https://takecomic.jp/series/6ea1aceba5002)
+- 高尾の天狗シリーズ（[高尾の天狗と脱・ハイヒール](https://edenthedoors.com/works/takao-highheel/)・[高尾の天狗とミドリの平日](https://edenthedoors.com/works/takao-midori/)）: 高尾山を舞台にした初心者登山4コマ（竹書房）。 / Four-panel comedy series about beginner hiking on Mt. Takao (Takeshobo).
 - その他、集英社・白泉社・KADOKAWA・新書館・曹洞宗宗務庁などから刊行。 / Other titles published by Shueisha, Hakusensha, KADOKAWA, Shinshokan, Sotoshu Shumucho (the Soto Zen administrative headquarters) and others.
 - [Amazon 著者ページ / Amazon author page](https://www.amazon.co.jp/stores/author/B00S91FLGK): 著書の一覧。 / Full list of books.
 

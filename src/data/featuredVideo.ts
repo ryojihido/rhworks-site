@@ -1,18 +1,10 @@
-import { works } from './works';
+import { getWork } from './works';
 import type { YouTubeVideo, YouTubeVideoWithThumbnail } from './youtube';
-
-// Now Showing 帯で宣伝する作品。作品が替わったら、この title とすぐ下の featuredVideo を差し替える。
-const featuredWorkTitle = '虫の皇女マユの旅';
-
-const featuredWork = works.find((work) => work.title === featuredWorkTitle);
-if (!featuredWork) {
-  throw new Error(`featuredVideo: works.ts に「${featuredWorkTitle}」が見つかりません`);
-}
 
 export const featuredVideo = {
   label: 'Now Showing',
   kicker: 'Promotion Movie',
-  work: featuredWork,
+  work: getWork('mayu'),
   status: '全五巻 完結',
   meta: ['電子版・紙版 発売中', '竹コミ！でカムバック連載中'],
   youtube: { id: 'HQwERn5dbzg', title: '【虫の皇女マユの旅】シリーズ宣伝movie' } satisfies YouTubeVideo,

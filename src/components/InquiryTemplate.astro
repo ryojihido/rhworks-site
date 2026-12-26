@@ -1,0 +1,54 @@
+---
+import type { InquiryTemplate } from '../data/inquiries';
+
+interface Props {
+  lang: 'ja' | 'en';
+  template: InquiryTemplate;
+  id: string;
+}
+
+const { lang, template: { title, fields, notice }, id } = Astro.props;
+const ja = lang === 'ja';
+const text = fields.map(field => ja ? `【${field}】` : `${field}:`).join('\n');
+const noticeId = notice ? `${id}-notice` : undefined;
+---
+
+<div id={id} lang={lang} class="scroll-mt-6 font-sans text-sm leading-relaxed" x-data="{ copied: false, resetTimer: null }">
+  {notice && <p id={noticeId} class="mb-4 border-l-2 border-brand-pink-accent pl-3 text-left text-brand-ink">{notice}</p>}
+  <button
+    x-cloak
+    type="button"
+    aria-describedby={noticeId}
+    @click="async () => {
+      clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText($refs.template.value);
+        copied = true;
+        resetTimer = setTimeout(() => copied = false, 2500);
+      } catch {
+        copied = false;
+        $refs.preview.open = true;
+        $refs.template.focus();
+        $refs.template.select();
+      }
+    }"
+    class="inline-flex items-center justify-center max-w-full gap-2 px-3 sm:px-4 py-3 rounded-xl border border-brand-gray/25 text-xs font-bold text-brand-ink hover:border-brand-pink-accent transition-colors"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+    </svg>
+    <span aria-live="polite" class="text-balance">
+      <span x-show="!copied">{ja ? `${title}をコピー` : `Copy ${title}`}</span>
+      <span x-show="copied">{ja ? 'テンプレートをコピーしました' : 'Template copied'}</span>
+    </span>
+  </button>
+  <details x-ref="preview" class="mt-2 text-xs text-brand-gray">
+    <summary class="cursor-pointer py-1 underline decoration-brand-pink-accent underline-offset-4">
+      {ja ? 'テンプレートの内容を見る' : 'View template'}
+    </summary>
+    <p class="my-2">{ja ? '下の内容を選択してコピーしてください。' : 'Select and copy the text below.'}</p>
+    <textarea x-ref="template" readonly rows={fields.length} aria-label={title} aria-describedby={noticeId}
+      class="inline-block w-full max-w-lg resize-y rounded-xl border border-brand-gray/20 bg-white/50 p-3 text-sm leading-loose text-brand-ink [field-sizing:content]">{text}</textarea>
+  </details>
+</div>

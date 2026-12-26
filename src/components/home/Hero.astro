@@ -23,7 +23,7 @@ const person = {
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
 
-<header class="pt-20 md:pt-28 pb-16 text-center md:text-left">
+<header id="person" class="pt-20 md:pt-28 pb-16 text-center md:text-left">
   <div class="inline-flex items-center gap-2 pb-2 mb-6 text-[10px] font-bold tracking-[0.25em] uppercase text-brand-gray/60 border-b border-brand-pink-accent/50">
     Manga Artist / Illustrator
   </div>
@@ -40,7 +40,12 @@ const person = {
     調べて、覚えて、足りない道具は、自分で作ります。
   </p>
 
-  <div class="mt-10 flex flex-wrap justify-center md:justify-start gap-3">
+  <nav aria-label="サイト内メニュー" class="mt-7 flex flex-wrap items-center justify-center md:justify-start gap-x-7 gap-y-2 text-sm font-bold tracking-wider text-brand-ink">
+    <a href="#works" class="py-2 border-b border-brand-pink-accent hover:border-current">作品を見る <span aria-hidden="true">↓</span></a>
+    <a href="/work-with-me/" class="py-2 border-b border-brand-pink-accent hover:border-current">お仕事のご相談 <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <div class="mt-7 flex flex-wrap justify-center md:justify-start gap-3">
     {snsLinks.map((link) => (
       <a
         href={link.url}
