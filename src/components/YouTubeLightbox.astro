@@ -5,7 +5,7 @@
 
 <div
   x-data="youtubeLightbox()"
-  @open-youtube.window="openVideo($event.detail)"
+  @open-youtube.window="openVideo($event.detail, $event.target)"
   @keydown.escape.window="closeVideo()"
 >
   <div
@@ -52,8 +52,8 @@
     window.Alpine.data('youtubeLightbox', () => ({
       lightboxVideo: null,
       returnFocusTo: null,
-      async openVideo(video) {
-        this.returnFocusTo = document.activeElement;
+      async openVideo(video, trigger) {
+        this.returnFocusTo = trigger.closest?.("button") ?? document.activeElement;
         this.lightboxVideo = video;
         await this.$nextTick();
         this.$refs.lightboxClose.focus();
@@ -61,7 +61,7 @@
       closeVideo() {
         if (!this.lightboxVideo) return;
         this.lightboxVideo = null;
-        this.returnFocusTo.focus();
+        this.returnFocusTo?.focus({ preventScroll: true });
       },
       get embedSrc() {
         return `https://www.youtube-nocookie.com/embed/${this.lightboxVideo.id}?autoplay=1&rel=0`;

@@ -2,6 +2,7 @@
 interface Props {
 	title: string;
   description: string;
+  canonicalPath?: string;
   socialImage?: string;
   socialImageAlt?: string;
   socialImageWidth?: number;
@@ -11,13 +12,14 @@ interface Props {
 const {
   title,
   description,
+  canonicalPath = Astro.url.pathname,
   socialImage = '/og/rhworks-share.png',
   socialImageAlt = title,
-  socialImageWidth = 1200,
-  socialImageHeight = 630,
+  socialImageWidth = socialImage.startsWith('/og/') ? 1200 : undefined,
+  socialImageHeight = socialImage.startsWith('/og/') ? 630 : undefined,
 } = Astro.props;
 
-const canonicalUrl = Astro.url.toString();
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url).href;
 const socialImageUrl = new URL(socialImage, Astro.site ?? Astro.url).toString();
 const socialImageType = socialImage.endsWith('.png')
   ? 'image/png'
@@ -50,8 +52,8 @@ const socialImageType = socialImage.endsWith('.png')
 		<meta property="og:image" content={socialImageUrl} />
     <meta property="og:image:secure_url" content={socialImageUrl} />
     <meta property="og:image:type" content={socialImageType} />
-    <meta property="og:image:width" content={String(socialImageWidth)} />
-    <meta property="og:image:height" content={String(socialImageHeight)} />
+    {socialImageWidth && <meta property="og:image:width" content={socialImageWidth} />}
+    {socialImageHeight && <meta property="og:image:height" content={socialImageHeight} />}
     <meta property="og:image:alt" content={socialImageAlt} />
 
 		<!-- Twitter -->
@@ -92,4 +94,9 @@ const socialImageType = socialImage.endsWith('.png')
 	[x-cloak] {
 		display: none !important;
 	}
+  html:has(dialog[open]) { overflow: hidden; }
+  :focus-visible { outline: 2px solid #b32969; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 </style>

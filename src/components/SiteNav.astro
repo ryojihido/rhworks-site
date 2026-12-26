@@ -1,0 +1,12 @@
+---
+const { inquiries = false } = Astro.props;
+---
+<nav class="flex flex-wrap items-center justify-between gap-3 border-b border-brand-gray/15 py-6 mb-10 md:mb-14" aria-label="ページ案内">
+  <a href="/" class="font-serif text-2xl font-bold tracking-tight text-gray-900">RHworks</a>
+  <div class="flex flex-wrap gap-5 text-xs font-bold">
+    <a class="hover:underline underline-offset-4 decoration-brand-pink-accent" href="/#works">作品一覧</a>
+    {inquiries
+      ? <a class="hover:underline underline-offset-4 decoration-brand-pink-accent" href="#contact">連絡先へ ↓</a>
+      : <a class="hover:underline underline-offset-4 decoration-brand-pink-accent" href="/work-with-me/">お仕事のご相談</a>}
+  </div>
+</nav>

@@ -1,7 +1,9 @@
 ---
 import { featuredVideo, otherVideos } from '../../data/featuredVideo';
+import { getWork } from '../../data/works';
 
 const { work, youtube, theme } = featuredVideo;
+const printEdition = work.otherEdition && getWork(work.otherEdition);
 const themeStyle = `--ns-ink-from: ${theme.inkFrom}; --ns-ink-to: ${theme.inkTo}; --ns-gold: ${theme.gold};`;
 ---
 
@@ -35,7 +37,7 @@ const themeStyle = `--ns-ink-from: ${theme.inkFrom}; --ns-ink-to: ${theme.inkTo}
     >
       <video
         data-teaser
-        class="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transform-none"
+        class="pointer-events-none aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] motion-reduce:transform-none"
         src={featuredVideo.teaserSrc}
         poster={featuredVideo.posterSrc}
         muted
@@ -62,13 +64,12 @@ const themeStyle = `--ns-ink-from: ${theme.inkFrom}; --ns-ink-to: ${theme.inkTo}
     >
       ♪ 音を出して観る（{featuredVideo.durationLabel}）
     </button>
-    <button
-      type="button"
-      class="ns-link text-[11px] font-bold tracking-widest"
-      @click={`$dispatch('open-work-preview', ${JSON.stringify(work)})`}
-    >
+    <a href={work.href} class="ns-link text-xs font-bold">作品紹介</a>
+    {work.previewPages && <a href={`${work.href}#preview`} class="ns-link text-xs font-bold"
+      @click={`if (!$event.ctrlKey && !$event.metaKey && !$event.shiftKey && !$event.altKey) { $event.preventDefault(); $dispatch('open-work-preview', ${JSON.stringify(work)}) }`}>
       試し読み
-    </button>
+    </a>}
+    {printEdition && <a href={printEdition.href} class="ns-link text-xs font-bold">{printEdition.edition}</a>}
     {work.takecomiUrl && (
       <a href={work.takecomiUrl} target="_blank" rel="noopener noreferrer" class="ns-link text-[11px] font-bold tracking-widest">
         竹コミ！で読む

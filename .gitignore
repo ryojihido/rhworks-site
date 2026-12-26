@@ -29,6 +29,7 @@ Thumbs.db
 # Local management files (Not for GitHub)
 AI_GUIDELINES.md
 DEPLOY_CHECKLIST.md
+local-notes/inquiries.draft.json
 
 # Claude Code per-machine settings (permission allowlists can hold local paths or command strings)
 .claude/settings.local.json

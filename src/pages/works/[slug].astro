@@ -1,0 +1,133 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import PreviewViewer from '../../components/PreviewViewer.astro';
+import { allWorks, getWork, isAmazonLink, type Work } from '../../data/works';
+import { workSchema } from '../../data/workSchema';
+
+export function getStaticPaths() {
+  return allWorks.map(work => ({ params: { slug: work.slug }, props: { work } }));
+}
+interface Props { work: Work }
+const { work } = Astro.props;
+const image = '/images/thumbnails/' + work.image;
+const description = [
+  `${work.format}『${work.title}』`,
+  [work.edition, work.publication].filter(Boolean).join('・'),
+  work.byline,
+  work.penName === '氷堂涼二' && '氷堂リョージの旧名義での作品',
+  work.volumes ? '第1話の試し読みと各巻の情報' : work.previewPages && '試し読みあり',
+].filter(Boolean).join('。') + '。' + (work.detailNote ?? '');
+const schema = workSchema(work, Astro.site!);
+const related = work.related.map(getWork);
+const otherEdition = work.otherEdition && getWork(work.otherEdition);
+const action = 'inline-block rounded-full px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5';
+const link = 'underline underline-offset-4 decoration-brand-pink-accent hover:decoration-current';
+---
+<Layout title={`${work.title} | ${work.penName}・RHworks`}
+  description={description} socialImage={image} socialImageAlt={work.title}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <main class="max-w-5xl mx-auto px-6 md:px-10 pb-16">
+    <SiteNav />
+    <article id="work" class="space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,2fr),minmax(0,3fr)] gap-7 md:gap-12 items-start">
+        <img src={image} alt={work.organization ? work.title : `『${work.title}』の書影`}
+          class="w-full max-w-[185px] md:max-w-sm mx-auto rounded-lg shadow-lg" />
+        <div class="min-w-0 space-y-5">
+          <div class="flex flex-wrap gap-2">
+            {[work.format, work.edition].filter(Boolean).map(tag => (
+              <span class="border border-brand-pink-accent/60 rounded-full px-3 py-1 text-xs tracking-wide">{tag}</span>
+            ))}
+          </div>
+          <header class="space-y-2">
+            <h1 class="font-serif font-bold text-gray-900 text-balance text-2xl md:text-4xl leading-snug md:leading-snug [overflow-wrap:anywhere]">{work.title}</h1>
+            {work.subtitle && <p class="font-serif text-sm">{work.subtitle}</p>}
+          </header>
+          <div class="space-y-1 text-sm leading-loose">
+            <p class="flex flex-wrap gap-x-5 font-bold text-brand-ink">
+              {work.credits.map(credit => <span>{credit}</span>)}
+            </p>
+            {(work.publication || work.organization) && <p>{work.publication || work.organization}</p>}
+            {work.penName === '氷堂涼二' && <p>氷堂涼二は<a class={link} href="/#profile">氷堂リョージ</a>の旧名義です。</p>}
+          </div>
+          <p class="font-serif leading-loose text-gray-800">{work.summary}</p>
+          {work.detailNote && <p class="border-l-2 border-brand-pink-accent pl-4 text-sm leading-loose">
+            {work.detailNote}
+            {otherEdition && <a href={otherEdition.href} class:list={['block w-fit mt-1 font-bold',link]}>{otherEdition.edition}へ →</a>}
+          </p>}
+          <div class="flex flex-wrap gap-3 items-center" x-data={work.previewPages ? 'mangaPreviewPage()' : undefined}>
+            {work.previewPages && (
+              <div id="preview" class="scroll-mt-8">
+                <button type="button" x-cloak @click={`activeWork = ${JSON.stringify(work)}; openViewer()`}
+                  class:list={[action,'bg-brand-ink text-brand-beige']}>
+                  {work.volumes ? '第1話を試し読み' : '試し読み'}
+                </button>
+                <noscript><a class={link} href="#sample">{work.volumes ? '第1話を試し読み' : '試し読みを開く'} ↓</a></noscript>
+                <PreviewViewer />
+              </div>
+            )}
+            {work.takecomiUrl && <a class:list={[action, 'border border-brand-gray/40']} href={work.takecomiUrl} target="_blank" rel="noopener noreferrer">竹コミ！で読む</a>}
+            {work.volumes
+              ? <a href="#volumes" class:list={[action,link]}>各巻の試し読み・購入 ↓</a>
+              : <a href={work.url} target="_blank" rel={work.isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}
+                  class:list={[action,work.previewPages ? 'border border-brand-gray/40' : 'bg-brand-ink text-brand-beige']}>
+                  {work.ctaLabel}
+                </a>}
+          </div>
+          {work.isAffiliate && !work.volumes && <p class="text-xs text-brand-gray/75">Amazonボタンにはアフィリエイトリンクを使用しています。</p>}
+        </div>
+      </div>
+      {work.volumes && (
+        <section id="volumes" class="space-y-6 border-t border-brand-gray/15 pt-8">
+          <h2 class="text-xl font-bold font-serif text-gray-900">各巻の試し読み・購入</h2>
+          <div class="grid sm:grid-cols-2 gap-6">
+            {work.volumes.map(volume => (
+              <div id={`vol-${volume.number}`} class="flex gap-4 items-start">
+                <img src={`/images/thumbnails/${volume.image}`} alt={`${work.title} 第${volume.number}巻の書影`} loading="lazy" class="w-24 rounded shadow-sm" />
+                <div class="space-y-2 text-sm">
+                  <h3 class="font-bold">第{volume.number}巻{volume.digital && '（電子版）'}</h3>
+                  {volume.published && <p class="text-xs"><time datetime={volume.published}>{volume.published}</time> 刊行</p>}
+                  {volume.isbn && <p class="text-xs">ISBN {volume.isbn}</p>}
+                  {volume.previewUrl && <p><a class={link} href={volume.previewUrl} target="_blank" rel="noopener noreferrer">第{volume.number}巻を試し読み<br />（BOOK☆WALKER）</a></p>}
+                  <p><a href={volume.url} class={link} target="_blank" rel={isAmazonLink(volume.url) ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}>
+                    第{volume.number}巻を{isAmazonLink(volume.url) ? 'Amazon' : 'ストア'}で見る
+                  </a></p>
+                </div>
+              </div>
+            ))}
+          </div>
+          {work.volumes.some(volume => isAmazonLink(volume.url)) && <p class="text-xs text-brand-gray/75">Amazonボタンにはアフィリエイトリンクを使用しています。</p>}
+        </section>
+      )}
+      {work.previewPages && <noscript>
+        <section id="sample">
+          <h2 class="font-serif font-bold text-xl mb-6">試し読み</h2>
+          {work.previewPages.map((src, i) => (
+            <img src={src} alt={`${work.title} 試し読み ${i+1}枚目`} loading="lazy" class="mx-auto mb-2" />
+          ))}
+          <a href="#work" class={link}>作品紹介に戻る ↑</a>
+        </section>
+      </noscript>}
+      {related.length > 0 && (
+        <section class="border-t border-brand-gray/15 pt-8">
+          <h2 class="font-serif font-bold text-xl text-gray-900 mb-6">関連作品</h2>
+          <div class="grid sm:grid-cols-2 gap-6">
+            {related.map(item => (
+              <a class="group flex gap-4 items-center" href={item.href}>
+                <img src={`/images/thumbnails/${item.image}`} alt="" loading="lazy" class="w-16 rounded shadow-sm transition-transform group-hover:scale-105" />
+                <span class="text-sm"><span class="block text-xs mb-2">{item.edition ?? item.format}　{item.penName}</span>
+                  <span class="font-serif font-bold text-brand-ink group-hover:underline decoration-brand-pink-accent underline-offset-4">{item.title} →</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+    <nav aria-label="関連ページ" class="flex flex-wrap gap-6 mt-12 pt-8 border-t border-brand-gray/15 text-sm">
+      <a class={link} href="/#works">← 作品一覧に戻る</a>
+      <a class={link} href="/#profile">氷堂リョージのプロフィール</a>
+      <a class={link} href="/work-with-me/">お仕事のご相談</a>
+    </nav>
+  </main>
+</Layout>

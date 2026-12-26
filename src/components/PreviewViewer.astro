@@ -1,0 +1,363 @@
+<!-- ネイティブの dialog で Tab の範囲、Esc、閉じた時のフォーカス復帰を管理。 -->
+<dialog
+  x-ref="viewer"
+  aria-label="試し読み"
+  @keydown.arrow-left.prevent="nextSlide()"
+  @keydown.arrow-right.prevent="prevSlide()"
+  class="fixed inset-0 m-0 w-full max-w-none h-full max-h-none bg-brand-ink/95 backdrop-blur-xl p-0"
+>
+  <div class="absolute top-0 inset-x-0 z-10 flex items-center justify-between gap-4 px-5 md:px-8 py-5 bg-gradient-to-b from-brand-ink via-brand-ink/80 to-transparent">
+    <div class="min-w-0 flex-1">
+      <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-pink-accent/80">Preview</p>
+      <p class="mt-1 text-sm md:text-base font-serif text-brand-beige truncate" x-text="activeWork?.title"></p>
+    </div>
+    <div class="flex items-center gap-4 shrink-0">
+      <span
+        class="text-brand-beige/70 text-[11px] font-bold tracking-[0.2em] tabular-nums uppercase"
+        x-text="slides.length === 0 ? '...' : (isAffiliateSlide ? 'Fin' : ((viewerSlideIndex + 1) + ' / ' + slides.length))"
+      ></span>
+      <button
+        type="button"
+        @click.stop="closeViewer()"
+        class="p-3 rounded-full bg-brand-ink/80 hover:bg-brand-ink text-brand-beige border border-white/10 transition-all"
+        aria-label="試し読みを閉じる"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="h-full w-full flex items-center justify-center px-4 md:px-24 lg:px-32 xl:px-36 pt-24 pb-12"
+    @touchstart="touchStartX = $event.touches[0].clientX"
+    @touchend="swipeEnd($event)"
+  >
+    <template x-if="slides.length === 0">
+      <div class="flex items-center gap-3 text-brand-beige/60">
+        <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle><path d="M12 2a10 10 0 0110 10" stroke-linecap="round"></path></svg>
+        <span class="text-[10px] font-bold tracking-[0.3em] uppercase">Loading Preview</span>
+      </div>
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'spread'">
+      <img
+        :src="slides[viewerSlideIndex].page"
+        alt=""
+        class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-xl shadow-2xl"
+        draggable="false"
+      />
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'single-full'">
+      <img
+        :src="slides[viewerSlideIndex].page"
+        alt=""
+        class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-xl shadow-2xl"
+        draggable="false"
+      />
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'spread-half'">
+      <div
+        class="relative max-h-full max-w-full overflow-hidden rounded-xl shadow-2xl"
+        style="width: min(calc(100vw - 2rem), calc(70.3125vh - 6.328125rem)); aspect-ratio: 720 / 1024;"
+      >
+        <img
+          :src="slides[viewerSlideIndex].page"
+          alt=""
+          class="absolute top-0 h-full w-auto max-w-none select-none pointer-events-none"
+          :class="slides[viewerSlideIndex].side === 'right' ? 'right-0' : 'left-0'"
+          draggable="false"
+        />
+      </div>
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'pair'">
+      <div class="grid h-full w-full max-w-full grid-cols-2 items-center gap-0">
+        <div class="flex h-full min-w-0 items-center justify-end">
+          <img
+            :src="slides[viewerSlideIndex].left"
+            alt=""
+            class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-l-xl shadow-2xl"
+            draggable="false"
+          />
+        </div>
+        <div class="flex h-full min-w-0 items-center justify-start">
+          <img
+            :src="slides[viewerSlideIndex].right"
+            alt=""
+            class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-r-xl shadow-2xl"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'single-left'">
+      <div class="grid h-full w-full max-w-full grid-cols-2 items-center gap-0">
+        <div class="flex h-full min-w-0 items-center justify-end">
+          <img
+            :src="slides[viewerSlideIndex].page"
+            alt=""
+            class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-xl shadow-2xl"
+            draggable="false"
+          />
+        </div>
+        <div aria-hidden="true"></div>
+      </div>
+    </template>
+
+    <template x-if="slides.length > 0 && !isAffiliateSlide && slides[viewerSlideIndex]?.type === 'single-right'">
+      <div class="grid h-full w-full max-w-full grid-cols-2 items-center gap-0">
+        <div
+          x-show="viewerSlideIndex === slides.length - 1"
+          class="flex h-full min-w-0 items-center justify-center px-4"
+        >
+          <div class="flex max-h-full w-full max-w-xs flex-col items-center justify-center gap-3 text-center">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 bg-brand-pink-accent rotate-45"></span>
+              <p class="text-brand-pink-accent/90 text-[10px] font-bold tracking-[0.3em] uppercase">Fin</p>
+              <span class="w-2 h-2 bg-brand-pink-accent rotate-45"></span>
+            </div>
+            <a
+              :href="activeWork?.url"
+              target="_blank"
+              :rel="activeWork?.isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'"
+              class="block group"
+            >
+              <div
+                class="rounded-xl bg-brand-ink/5 overflow-hidden relative border border-brand-gray/10 shadow-2xl p-2 transition-all group-hover:scale-[1.02]"
+                :class="activeWork?.modalImageContain ? 'p-4' : ''"
+              >
+                <img
+                  :src="'/images/thumbnails/' + activeWork?.image"
+                  :alt="activeWork?.title"
+                  class="max-h-[24vh] w-auto mx-auto rounded-lg"
+                  :class="activeWork?.modalImageContain ? 'object-contain' : ''"
+                />
+              </div>
+            </a>
+            <div class="space-y-1">
+              <h4 class="text-brand-beige text-base font-serif font-bold" x-text="activeWork?.title"></h4>
+              <p class="text-brand-beige/70 text-xs font-serif italic">続きは本編で。</p>
+            </div>
+            <a
+              :href="activeWork?.url"
+              target="_blank"
+              :rel="activeWork?.isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'"
+              class="inline-flex items-center justify-center rounded-xl bg-brand-beige px-6 py-3 text-xs font-bold tracking-widest uppercase text-brand-gray transition-all hover:shadow-xl"
+            >
+              <span x-text="activeWork?.ctaLabel"></span>
+            </a>
+            <p x-show="activeWork?.isAffiliate" class="text-[10px] leading-relaxed text-brand-beige/50">
+              Amazonボタンにはアフィリエイトリンクを使用しています。
+            </p>
+            <template x-if="activeWork?.takecomiUrl">
+              <div class="w-full space-y-2 border-t border-brand-beige/10 pt-2">
+                <a
+                  :href="activeWork?.takecomiUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group block rounded-xl border border-white/80 bg-white px-4 py-3 shadow-sm transition-all hover:shadow-xl"
+                >
+                  <img
+                    :src="activeWork?.takecomiBanner"
+                    alt="竹コミ！"
+                    class="mx-auto h-auto w-full max-w-[14rem] transition-transform group-hover:scale-[1.03]"
+                  />
+                </a>
+                <p class="text-[10px] leading-relaxed text-brand-beige/65" x-text="activeWork?.takecomiComment"></p>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div x-show="viewerSlideIndex !== slides.length - 1" aria-hidden="true"></div>
+        <div class="flex h-full min-w-0 items-center justify-start">
+          <img
+            :src="slides[viewerSlideIndex].page"
+            alt=""
+            class="max-h-full max-w-full object-contain select-none pointer-events-none rounded-xl shadow-2xl"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </template>
+
+    <template x-if="isAffiliateSlide">
+      <div class="flex flex-col items-center justify-center gap-6 max-w-sm text-center">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 bg-brand-pink-accent rotate-45"></span>
+          <p class="text-brand-pink-accent/90 text-[10px] font-bold tracking-[0.3em] uppercase">Fin</p>
+          <span class="w-2 h-2 bg-brand-pink-accent rotate-45"></span>
+        </div>
+        <a
+          :href="activeWork?.url"
+          target="_blank"
+          :rel="activeWork?.isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'"
+          class="block group"
+        >
+          <div
+            class="rounded-2xl bg-brand-ink/5 overflow-hidden relative border border-brand-gray/10 shadow-2xl p-3 transition-all group-hover:scale-[1.02]"
+            :class="activeWork?.modalImageContain ? 'p-4' : ''"
+          >
+            <img
+              :src="'/images/thumbnails/' + activeWork?.image"
+              :alt="activeWork?.title"
+              class="max-h-[34vh] w-auto mx-auto rounded-xl"
+              :class="activeWork?.modalImageContain ? 'object-contain' : ''"
+            />
+          </div>
+        </a>
+        <div class="space-y-2">
+          <h4 class="text-brand-beige text-lg font-serif font-bold" x-text="activeWork?.title"></h4>
+          <p class="text-brand-beige/70 text-sm font-serif italic">続きは本編で。</p>
+        </div>
+        <a
+          :href="activeWork?.url"
+          target="_blank"
+          :rel="activeWork?.isAffiliate ? 'noopener noreferrer sponsored' : 'noopener noreferrer'"
+          class="inline-flex items-center justify-center rounded-xl bg-brand-beige px-8 py-4 text-sm font-bold tracking-widest uppercase text-brand-gray transition-all hover:shadow-xl"
+        >
+          <span x-text="activeWork?.ctaLabel"></span>
+        </a>
+        <p x-show="activeWork?.isAffiliate" class="text-[10px] leading-relaxed text-brand-beige/50">
+          Amazonボタンにはアフィリエイトリンクを使用しています。
+        </p>
+        <template x-if="activeWork?.takecomiUrl">
+          <div class="w-full space-y-3 border-t border-brand-beige/10 pt-4">
+            <a
+              :href="activeWork?.takecomiUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block rounded-xl border border-white/80 bg-white px-5 py-4 shadow-sm transition-all hover:shadow-xl"
+            >
+              <img
+                :src="activeWork?.takecomiBanner"
+                alt="竹コミ！"
+                class="mx-auto h-auto w-full max-w-[18rem] transition-transform group-hover:scale-[1.03]"
+              />
+            </a>
+            <p class="text-xs leading-relaxed text-brand-beige/65" x-text="activeWork?.takecomiComment"></p>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+
+  <button
+    type="button"
+    @click="nextSlide()"
+    :disabled="viewerSlideIndex >= totalViewerSlides - 1"
+    aria-label="次のページ"
+    class="absolute left-3 md:left-8 lg:left-12 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 p-2 md:p-4 rounded-full bg-brand-ink/60 hover:bg-brand-ink text-brand-beige border border-white/10 transition-all disabled:opacity-20 disabled:pointer-events-none flex"
+  >
+    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+  </button>
+  <button
+    type="button"
+    @click="prevSlide()"
+    :disabled="viewerSlideIndex === 0"
+    aria-label="前のページ"
+    class="absolute right-3 md:right-8 lg:right-12 bottom-0 md:bottom-auto md:top-1/2 md:-translate-y-1/2 p-2 md:p-4 rounded-full bg-brand-ink/60 hover:bg-brand-ink text-brand-beige border border-white/10 transition-all disabled:opacity-20 disabled:pointer-events-none flex"
+  >
+    <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+  </button>
+</dialog>
+
+<script is:inline>
+  document.addEventListener('alpine:init', () => {
+    window.Alpine.data('mangaPreviewPage', () => ({
+      open: false,
+      activeWork: null,
+
+      viewerSlideIndex: 0,
+      slides: [],
+      imageAspects: {},
+      touchStartX: 0,
+
+      showDetails(event, work) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        this.activeWork = work;
+        this.$refs.details.showModal();
+        this.$refs.details.scrollTop = 0;
+      },
+      async openViewer() {
+        this.viewerSlideIndex = 0;
+        this.$refs.viewer.showModal();
+        this.slides = [];
+        await this.buildSlides();
+      },
+      closeViewer() {
+        this.$refs.viewer.close();
+      },
+      async buildSlides() {
+        const pages = this.activeWork?.previewPages;
+        if (!pages || pages.length === 0) { this.slides = []; return; }
+
+        const aspects = await Promise.all(pages.map(src => this.getAspect(src)));
+        if (this.activeWork?.previewPages !== pages) return;
+        const isMobile = window.innerWidth < 768;
+        const slides = [];
+
+        if (isMobile) {
+          for (let i = 0; i < pages.length; i++) {
+            if (aspects[i] > 1) {
+              slides.push({ type: 'spread-half', page: pages[i], side: 'right' });
+              slides.push({ type: 'spread-half', page: pages[i], side: 'left' });
+            } else {
+              slides.push({ type: 'single-full', page: pages[i] });
+            }
+          }
+          this.slides = slides;
+          return;
+        }
+
+        let i = 0;
+        while (i < pages.length) {
+          const isSpread = aspects[i] > 1;
+          if (isSpread) {
+            slides.push({ type: 'spread', page: pages[i] });
+            i++;
+          } else if (i === 0) {
+            slides.push({ type: 'single-left', page: pages[i] });
+            i++;
+          } else if (i + 1 < pages.length && aspects[i + 1] <= 1) {
+            slides.push({ type: 'pair', right: pages[i], left: pages[i + 1] });
+            i += 2;
+          } else {
+            slides.push({ type: 'single-right', page: pages[i] });
+            i++;
+          }
+        }
+        this.slides = slides;
+      },
+      getAspect(src) {
+        return new Promise(resolve => {
+          if (this.imageAspects[src]) { resolve(this.imageAspects[src]); return; }
+          const img = new Image();
+          img.onload = () => {
+            const ratio = img.naturalWidth / img.naturalHeight;
+            this.imageAspects[src] = ratio;
+            resolve(ratio);
+          };
+          img.onerror = () => resolve(0.7);
+          img.src = src;
+        });
+      },
+      get hasInlineFinalCta() {
+        const lastSlide = this.slides[this.slides.length - 1];
+        return lastSlide?.type === 'single-right';
+      },
+      get totalViewerSlides() { return this.slides.length + (this.hasInlineFinalCta ? 0 : 1); },
+      get isAffiliateSlide() { return !this.hasInlineFinalCta && this.slides.length > 0 && this.viewerSlideIndex === this.slides.length; },
+      nextSlide() { if (this.viewerSlideIndex < this.totalViewerSlides - 1) this.viewerSlideIndex++; },
+      prevSlide() { if (this.viewerSlideIndex > 0) this.viewerSlideIndex--; },
+      swipeEnd(e) {
+        const dx = e.changedTouches[0].clientX - this.touchStartX;
+        if (Math.abs(dx) < 40) return;
+        dx > 0 ? this.nextSlide() : this.prevSlide();
+      },
+    }));
+  });
+</script>

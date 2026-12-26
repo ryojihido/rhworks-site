@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
+import { allWorks } from '../data/works';
 
 // Lists every static .astro page under src/pages so new pages are included automatically.
 const pageModules = import.meta.glob('./**/*.astro');
 
-const EXCLUDED_PAGES = new Set(['./404.astro', './500.astro']);
+const EXCLUDED_PAGES = new Set(['./404.astro', './500.astro', './works/[slug].astro', './work-with-me/[...draft].astro']);
 
 function toRoutePath(modulePath: string): string {
   if (modulePath.includes('[')) {
@@ -33,7 +34,9 @@ export const GET: APIRoute = ({ site }) => {
   const urls = Object.keys(pageModules)
     .filter((modulePath) => !modulePath.split('/').some((part) => part.startsWith('_')))
     .filter((modulePath) => !EXCLUDED_PAGES.has(modulePath))
-    .map((modulePath) => new URL(toRoutePath(modulePath), site).toString())
+    .map(toRoutePath)
+    .concat('/work-with-me/', allWorks.map(work => work.href))
+    .map(path => new URL(path, site).href)
     .sort();
 
   const body = [

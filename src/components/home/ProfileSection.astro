@@ -1,4 +1,7 @@
 ---
+import { getWork } from '../../data/works';
+const earlier = getWork('harapeko-vampino');
+const current = getWork('takao-highheel');
 ---
 
 <section id="profile" class="py-20 border-t border-brand-gray/10" x-data="{ lang: 'jp' }">
@@ -47,6 +50,14 @@
         <p>
           I attended Zen Buddhist schools in middle and high school. That connection led me to contribute to publications from the Soto Zen school of Buddhism.
         </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm leading-loose">
+        {[earlier, current].map(work => (
+          <a href={work.href} class="underline underline-offset-4 decoration-brand-pink-accent hover:decoration-current">
+            {work.penName}『{work.title}』
+          </a>
+        ))}
       </div>
 
       <figure class="mt-8">
